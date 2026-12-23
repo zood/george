@@ -1,19 +1,20 @@
 apply plugin: 'com.android.application'
+apply plugin: 'org.jetbrains.kotlin.plugin.compose'
 
 android {
     buildFeatures {
-        dataBinding = true
+        compose = true
         buildConfig = true
         prefab = true
     }
 
     defaultConfig {
         applicationId "xyz.zood.george"
-        compileSdk = 36
+        compileSdk = 37
         minSdkVersion 29
         targetSdkVersion 36
-        versionCode 68
-        versionName "0.68"
+        versionCode 69
+        versionName "1.0"
         multiDexEnabled = true
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         resourceConfigurations += ['en', 'tr', 'ru']
@@ -95,17 +96,18 @@ dependencies {
     implementation fileTree(dir: 'libs', include: ['*.jar'])
     implementation fileTree(dir: 'libs', include: ['libsodium-1.0.20.0.aar'])
 
-    implementation 'androidx.activity:activity:1.12.0-beta01'
+    implementation 'androidx.activity:activity:1.13.0'
     implementation 'androidx.appcompat:appcompat:1.7.1'
-    implementation 'androidx.core:core:1.17.0'
+
+    // Compose. The BOM picks matching versions for the androidx.compose libraries.
+    implementation platform('androidx.compose:compose-bom:2026.09.00')
+    implementation 'androidx.compose.material3:material3'
+    implementation 'androidx.compose.ui:ui-tooling-preview'
+    debugImplementation 'androidx.compose.ui:ui-tooling'
+    implementation 'androidx.activity:activity-compose:1.13.0'
+    implementation 'androidx.navigation:navigation-compose:2.10.2'
+    implementation 'androidx.core:core:1.18.0'
     implementation 'com.google.android.material:material:1.13.0'
-    implementation 'androidx.constraintlayout:constraintlayout:2.2.1'
-
-    // dynamic animation
-    implementation 'androidx.dynamicanimation:dynamicanimation:1.1.0'
-
-    // ViewPager2
-    implementation "androidx.viewpager2:viewpager2:1.1.0"
 
     // cloud messaging
     implementation ('com.google.firebase:firebase-messaging:25.0.1') {
@@ -122,15 +124,13 @@ dependencies {
 //    implementation 'com.squareup.okhttp3:okhttp:3.14.9'
 //    implementation 'com.squareup.okhttp3:logging-interceptor:3.12.1'
 
-    implementation 'com.squareup.picasso:picasso:2.5.2'
-
     implementation 'com.vanniktech:android-image-cropper:4.6.0'
     implementation 'org.maplibre.gl:android-sdk:12.3.1'
     implementation 'org.maplibre.gl:android-plugin-annotation-v9:3.0.2'
 
     // jetpack libs
-    implementation "androidx.lifecycle:lifecycle-extensions:2.2.0"
-    implementation "androidx.activity:activity:1.11.0"
+    implementation "androidx.lifecycle:lifecycle-viewmodel:2.11.0"
+    implementation "androidx.lifecycle:lifecycle-livedata:2.11.0"
     implementation "androidx.work:work-runtime:2.10.5"
 
     testImplementation 'junit:junit:4.13.2'

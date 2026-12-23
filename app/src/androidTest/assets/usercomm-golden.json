@@ -1,0 +1,23 @@
+{
+ "factory.avatarRequest": "{\"latitude\":0.0,\"longitude\":0.0,\"time\":0,\"type\":\"avatar_request\"}\nvalid=true",
+ "factory.avatarUpdate": "{\"avatar\":\"HyAhIiMkJSYnKA==\",\"latitude\":0.0,\"longitude\":0.0,\"time\":0,\"type\":\"avatar_update\"}\nvalid=true",
+ "factory.debug": "{\"debug_data\":\"hello\",\"latitude\":0.0,\"longitude\":0.0,\"time\":0,\"type\":\"debug\"}\nvalid=true",
+ "factory.deviceInfo": "{\"device_info\":{\"id\":\"Pj9AQUJDREU=\",\"manufacturer\":\"Google\",\"model\":\"Pixel 10 Pro\",\"os\":\"Android\",\"os_version\":\"16\"},\"latitude\":0.0,\"longitude\":0.0,\"time\":0,\"type\":\"device_info\"}\nvalid=true",
+ "factory.locationSharingGrant": "{\"drop_box\":\"XV5fYGFiY2RlZmdoaWprbA==\",\"latitude\":0.0,\"longitude\":0.0,\"time\":0,\"type\":\"location_sharing_grant\"}\nvalid=true",
+ "factory.locationSharingRevocation": "{\"latitude\":0.0,\"longitude\":0.0,\"time\":0,\"type\":\"location_sharing_revocation\"}\nvalid=true",
+ "factory.locationUpdateRequest": "{\"latitude\":0.0,\"longitude\":0.0,\"time\":0,\"type\":\"location_update_request\"}\nvalid=true",
+ "factory.locationUpdateRequestReceived": "{\"latitude\":0.0,\"location_update_request_action\":\"starting\",\"longitude\":0.0,\"time\":0,\"type\":\"location_update_request_received\"}\nvalid=true",
+ "factory.scream": "{\"latitude\":0.0,\"longitude\":0.0,\"time\":0,\"type\":\"scream\"}\nvalid=true",
+ "factory.screamBegan": "{\"latitude\":0.0,\"longitude\":0.0,\"time\":0,\"type\":\"scream_began\"}\nvalid=true",
+ "factory.locationInfo.full": "{\"accuracy\":5.5,\"battery_charging\":true,\"battery_level\":87,\"bearing\":270.0,\"latitude\":34.1478,\"longitude\":-118.1445,\"movement\":\"walking\",\"speed\":1.25,\"time\":1731650000000,\"type\":\"location_info\"}\nvalid=true",
+ "factory.locationInfo.minimal": "{\"battery_charging\":false,\"latitude\":1.0,\"longitude\":2.0,\"time\":1731650000001,\"type\":\"location_info\"}\nvalid=true",
+ "factory.locationInfo.zeroBearing": "{\"accuracy\":10.0,\"battery_charging\":false,\"battery_level\":-1,\"latitude\":-33.9,\"longitude\":151.2,\"movement\":\"vehicle\",\"speed\":0.0,\"time\":1731650000002,\"type\":\"location_info\"}\nvalid=true",
+ "parse.empty": "{\"latitude\":0.0,\"longitude\":0.0,\"time\":0}\nvalid=false",
+ "parse.avatarRequest": "{\"latitude\":0.0,\"longitude\":0.0,\"time\":0,\"type\":\"avatar_request\"}\nvalid=true",
+ "parse.locationInfo": "{\"latitude\":45.5,\"longitude\":-122.5,\"time\":1,\"type\":\"location_info\"}\nvalid=true",
+ "parse.locationInfoBadLatitude": "{\"latitude\":95.0,\"longitude\":0.0,\"time\":1,\"type\":\"location_info\"}\nvalid=false",
+ "parse.locationInfoBadBattery": "{\"battery_level\":101,\"latitude\":1.0,\"longitude\":1.0,\"time\":1,\"type\":\"location_info\"}\nvalid=false",
+ "parse.unknownType": "{\"latitude\":1.0,\"longitude\":0.0,\"time\":0,\"type\":\"unknown\"}\nvalid=false",
+ "parse.badUpdateAction": "{\"latitude\":0.0,\"location_update_request_action\":\"nope\",\"longitude\":0.0,\"time\":0,\"type\":\"location_update_request_received\"}\nvalid=false",
+ "parse.grantShortBox": "{\"drop_box\":\"AAEC\",\"latitude\":0.0,\"longitude\":0.0,\"time\":0,\"type\":\"location_sharing_grant\"}\nvalid=false"
+}
