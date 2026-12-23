@@ -10,12 +10,11 @@ android {
 
     defaultConfig {
         applicationId "xyz.zood.george"
-        // Compose and Navigation need compileSdk 37. targetSdk (runtime behavior) is separate.
         compileSdk = 37
         minSdkVersion 29
         targetSdkVersion 36
-        versionCode 68
-        versionName "0.68"
+        versionCode 69
+        versionName "1.0"
         multiDexEnabled = true
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         resourceConfigurations += ['en', 'tr', 'ru']
@@ -130,7 +129,6 @@ dependencies {
     implementation 'org.maplibre.gl:android-plugin-annotation-v9:3.0.2'
 
     // jetpack libs
-    // Navigation Compose needs lifecycle 2.11, so these match what it resolves to.
     implementation "androidx.lifecycle:lifecycle-viewmodel:2.11.0"
     implementation "androidx.lifecycle:lifecycle-livedata:2.11.0"
     implementation "androidx.work:work-runtime:2.10.5"
