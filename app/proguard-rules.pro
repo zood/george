@@ -17,11 +17,9 @@
 #}
 
 # Don't minify any zood code
--keep class io.pijun.george.** { *; }
 -keep class xyz.zood.george.** { *; }
 
 # Inner class protection
--keep class io.pijun.george.*$* { *; }
 -keep class xyz.zood.george.*$* { *; }
 
 -dontwarn com.google.firebase.analytics.connector.AnalyticsConnector

@@ -6,8 +6,13 @@ buildscript {
         google()
     }
     dependencies {
-        classpath 'com.android.tools.build:gradle:9.4.1'
+        classpath 'com.android.tools.build:gradle:9.5.3'
         classpath 'com.google.gms:google-services:4.4.4'
+        // Not applied: AGP 9 has built-in Kotlin. Listing KGP here only selects a newer
+        // Kotlin compiler than the one AGP bundles.
+        classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:2.4.21"
+        // The Compose compiler ships with Kotlin, so its version must match the line above.
+        classpath "org.jetbrains.kotlin:compose-compiler-gradle-plugin:2.4.21"
 
         // NOTE: Do not place your application dependencies here; they belong
         // in the individual module build.gradle files

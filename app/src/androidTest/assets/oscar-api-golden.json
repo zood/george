@@ -1,0 +1,19 @@
+{
+ "addFcmToken": "POST https://api.example.invalid/1/users/me/fcm-tokens\napplication/json; charset=UTF-8\n{\"token\":\"fcm-token\"}",
+ "completeAuthenticationChallenge": "POST https://api.example.invalid/1/sessions/alice/challenge-response\napplication/json; charset=UTF-8\n{\"challenge\":{\"cipher_text\":\"Y3QtY2hhbGxlbmdl\",\"nonce\":\"bm9uY2UtY2hhbGxlbmdl\"},\"creation_date\":{\"cipher_text\":\"Y3QtZGF0ZQ==\",\"nonce\":\"bm9uY2UtZGF0ZQ==\"}}",
+ "createUser": "POST https://api.example.invalid/1/users\napplication/json; charset=UTF-8\n{\"email\":\"a@example.invalid\",\"password_hash_algorithm\":\"argon2id13\",\"password_hash_memory_limit\":67108864,\"password_hash_operations_limit\":30,\"password_salt\":\"c2FsdA==\",\"public_key\":\"cGs=\",\"username\":\"alice\",\"wrapped_secret_key\":\"d3Nr\",\"wrapped_secret_key_nonce\":\"d3Nrbg==\",\"wrapped_symmetric_key\":\"d3N5bQ==\",\"wrapped_symmetric_key_nonce\":\"d3N5bW4=\"}",
+ "deleteFcmToken": "DELETE https://api.example.invalid/1/users/me/fcm-tokens/fcm-token\n-\n",
+ "deleteMessage": "DELETE https://api.example.invalid/1/messages/42\n-\n",
+ "dropMultiplePackages": "POST https://api.example.invalid/1/drop-boxes/send\nmultipart/form-data; boundary=BOUNDARY\n--BOUNDARY\r\nContent-Disposition: form-data; name=\"0a0b\"\r\nContent-Transfer-Encoding: binary\r\nContent-Type: application/json; charset=UTF-8\r\nContent-Length: 57\r\n\r\n{\"cipher_text\":\"Y3QtZmlyc3Q=\",\"nonce\":\"bm9uY2UtZmlyc3Q=\"}\r\n--BOUNDARY\r\nContent-Disposition: form-data; name=\"0c0d\"\r\nContent-Transfer-Encoding: binary\r\nContent-Type: application/json; charset=UTF-8\r\nContent-Length: 57\r\n\r\n{\"cipher_text\":\"Y3Qtc2Vjb25k\",\"nonce\":\"bm9uY2Utc2Vjb25k\"}\r\n--BOUNDARY--\r\n",
+ "dropPackage": "PUT https://api.example.invalid/1/drop-boxes/0a0b\napplication/json; charset=UTF-8\n{\"cipher_text\":\"Y3Qtc2luZ2xl\",\"nonce\":\"bm9uY2Utc2luZ2xl\"}",
+ "getAuthenticationChallenge": "POST https://api.example.invalid/1/sessions/alice/challenge\n-\n",
+ "getDatabaseBackup": "GET https://api.example.invalid/1/users/me/backup\n-\n",
+ "getMessage": "GET https://api.example.invalid/1/messages/7\n-\n",
+ "getMessages": "GET https://api.example.invalid/1/messages\n-\n",
+ "getServerPublicKey": "GET https://api.example.invalid/1/public-key\n-\n",
+ "getUser": "GET https://api.example.invalid/1/users/00ff\n-\n",
+ "pickUpPackage": "GET https://api.example.invalid/1/drop-boxes/0a0b\n-\n",
+ "saveDatabaseBackup": "PUT https://api.example.invalid/1/users/me/backup\napplication/json; charset=UTF-8\n{\"cipher_text\":\"Y3QtYmFja3Vw\",\"nonce\":\"bm9uY2UtYmFja3Vw\"}",
+ "searchForUser": "GET https://api.example.invalid/1/users?username=alice\n-\n",
+ "sendMessage": "POST https://api.example.invalid/1/users/00ff/messages\napplication/json; charset=UTF-8\n{\"cipher_text\":\"bXNn\",\"transient\":true,\"nonce\":\"bXNnbm9uY2U=\",\"urgent\":true}"
+}

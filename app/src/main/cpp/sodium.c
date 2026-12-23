@@ -19,12 +19,12 @@ jbyteArray byteArray(JNIEnv *env, unsigned char *buf, int len) {
 }
 
 // Sodium.init()
-JNIEXPORT jint Java_io_pijun_george_Sodium_init(JNIEnv *env, jclass cls) {
+JNIEXPORT jint Java_xyz_zood_george_Sodium_init(JNIEnv *env, jclass cls) {
     return sodium_init();
 }
 
 // Sodium.stretchPassword(int hashSizeBytes, byte[] password, byte[] salt, int algId, long opsLimit, long memLimit)
-JNIEXPORT jbyteArray  JNICALL Java_io_pijun_george_Sodium_stretchPassword(
+JNIEXPORT jbyteArray  JNICALL Java_xyz_zood_george_Sodium_stretchPassword(
         JNIEnv *env, jclass cls, jint hashSizeBytes, jbyteArray password, jbyteArray salt, jint algId, jlong opsLimit, jlong memLimit) {
     if (password == NULL) {
         __android_log_print(ANDROID_LOG_INFO, "ZoodLoc", "stretchPassword: password is NULL. returning");
@@ -59,18 +59,18 @@ JNIEXPORT jbyteArray  JNICALL Java_io_pijun_george_Sodium_stretchPassword(
     return keyBytes;
 }
 
-JNIEXPORT jint JNICALL Java_io_pijun_george_Sodium_getPasswordHashSaltLength(
+JNIEXPORT jint JNICALL Java_xyz_zood_george_Sodium_getPasswordHashSaltLength(
     JNIEnv *env, jclass cls) {
     return crypto_pwhash_SALTBYTES;
 }
 
-JNIEXPORT jint JNICALL Java_io_pijun_george_Sodium_getSymmetricKeyLength(
+JNIEXPORT jint JNICALL Java_xyz_zood_george_Sodium_getSymmetricKeyLength(
         JNIEnv *env, jclass cls) {
     return crypto_secretbox_KEYBYTES;
 }
 
 // Sodium.generateKeyPair(KeyPair kp)
-JNIEXPORT jint JNICALL Java_io_pijun_george_Sodium_generateKeyPair(
+JNIEXPORT jint JNICALL Java_xyz_zood_george_Sodium_generateKeyPair(
     JNIEnv *env, jclass cls, jobject keyPair) {
     unsigned char pubKey[crypto_box_PUBLICKEYBYTES];
     unsigned char secKey[crypto_box_SECRETKEYBYTES];
@@ -92,7 +92,7 @@ JNIEXPORT jint JNICALL Java_io_pijun_george_Sodium_generateKeyPair(
 }
 
 // Sodium.symmetricKeyEncrypt(byte[] msg, byte[] key)
-JNIEXPORT jobject JNICALL Java_io_pijun_george_Sodium_symmetricKeyEncrypt(
+JNIEXPORT jobject JNICALL Java_xyz_zood_george_Sodium_symmetricKeyEncrypt(
     JNIEnv *env, jclass cls, jbyteArray msg, jbyteArray key) {
     unsigned long long msgLen = (unsigned long long)(*env)->GetArrayLength(env, msg);
     unsigned long long cipherTextLen = msgLen + crypto_secretbox_MACBYTES;
@@ -117,7 +117,7 @@ JNIEXPORT jobject JNICALL Java_io_pijun_george_Sodium_symmetricKeyEncrypt(
         return NULL;
     }
 
-    jclass skemCls = (*env)->FindClass(env, "io/pijun/george/crypto/EncryptedData");
+    jclass skemCls = (*env)->FindClass(env, "xyz/zood/george/crypto/EncryptedData");
     jmethodID constructor = (*env)->GetMethodID(env, skemCls, "<init>", "()V");
     jobject skem = (*env)->NewObject(env, skemCls, constructor);
 
@@ -134,7 +134,7 @@ JNIEXPORT jobject JNICALL Java_io_pijun_george_Sodium_symmetricKeyEncrypt(
 }
 
 // Sodium.symmetricKeyDecrypt(byte[] cipherText, byte[] nonce, byte[] key)
-JNIEXPORT jbyteArray JNICALL Java_io_pijun_george_Sodium_symmetricKeyDecrypt(
+JNIEXPORT jbyteArray JNICALL Java_xyz_zood_george_Sodium_symmetricKeyDecrypt(
     JNIEnv *env, jclass cls, jbyteArray cipherText, jbyteArray nonce, jbyteArray key) {
     int msgLen = (*env)->GetArrayLength(env, cipherText) - crypto_secretbox_MACBYTES;
     if (msgLen < 1) {
@@ -170,7 +170,7 @@ JNIEXPORT jbyteArray JNICALL Java_io_pijun_george_Sodium_symmetricKeyDecrypt(
 }
 
 // Sodium.publicKeyEncrypt(byte[] msg, byte[] rcvrPubKey, byte[] sndrSecKey)
-JNIEXPORT jobject JNICALL Java_io_pijun_george_Sodium_publicKeyEncrypt(
+JNIEXPORT jobject JNICALL Java_xyz_zood_george_Sodium_publicKeyEncrypt(
     JNIEnv *env, jclass cls, jbyteArray msg, jbyteArray rcvrPubKey, jbyteArray sndrSecKey) {
     int msgLen = (*env)->GetArrayLength(env, msg);
     int cipherTextLen = crypto_box_MACBYTES + msgLen;
@@ -199,7 +199,7 @@ JNIEXPORT jobject JNICALL Java_io_pijun_george_Sodium_publicKeyEncrypt(
         return NULL;
     }
 
-    jclass skemCls = (*env)->FindClass(env, "io/pijun/george/crypto/EncryptedData");
+    jclass skemCls = (*env)->FindClass(env, "xyz/zood/george/crypto/EncryptedData");
     jmethodID constructor = (*env)->GetMethodID(env, skemCls, "<init>", "()V");
     jobject skem = (*env)->NewObject(env, skemCls, constructor);
 
@@ -216,7 +216,7 @@ JNIEXPORT jobject JNICALL Java_io_pijun_george_Sodium_publicKeyEncrypt(
 }
 
 // Sodium.publicKeyDecrypt(byte[] cipherText, byte[] nonce, byte[] senderPubKey, byte[] receiverSecKey)
-JNIEXPORT jbyteArray JNICALL Java_io_pijun_george_Sodium_publicKeyDecrypt(
+JNIEXPORT jbyteArray JNICALL Java_xyz_zood_george_Sodium_publicKeyDecrypt(
     JNIEnv *env, jclass cls, jbyteArray cipherText, jbyteArray nonce, jbyteArray senderPubKey, jbyteArray receiverSecretKey) {
     int cipherTextLen = (*env)->GetArrayLength(env, cipherText);
     int msgLen = cipherTextLen - crypto_box_MACBYTES;

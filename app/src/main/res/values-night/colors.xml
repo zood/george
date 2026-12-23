@@ -18,5 +18,4 @@
     <!-- The land color of map-style-dark.json -->
     <color name="map_placeholder">#181b25</color>
     <color name="map_button_outline">#5f6578</color>
-    <color name="hairline">#5f6578</color>
 </resources>

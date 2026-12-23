@@ -37,3 +37,8 @@ google-services.json
 .idea/jarRepositories.xml
 .idea/navEditor.xml
 *AGENTS.md
+
+/scratchpad/
+
+# Kotlin compiler daemon session files
+/.kotlin/

@@ -20,7 +20,7 @@
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_LOCATION" />
 
     <application
-        android:name="io.pijun.george.App"
+        android:name="xyz.zood.george.App"
         android:allowBackup="false"
         android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
@@ -28,9 +28,14 @@
         android:theme="@style/AppTheme"
         android:enableOnBackInvokedCallback="true"
         tools:ignore="GoogleAppIndexingWarning,UnusedAttribute">
+        <!-- Portrait is honored on phones. Since Android 16, large screens (a foldable's inner
+         display, tablets) ignore it, and the screens lay themselves out for any size.
+         configChanges: folding, unfolding and rotating resize the Compose screens instead of
+         recreating the activity, so an open info panel, typed text or a crop in progress stay. -->
         <activity
             android:name="xyz.zood.george.MainActivity"
             android:screenOrientation="portrait"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout"
             android:windowSoftInputMode="adjustResize"
             android:launchMode="singleInstance"
             android:exported="true"
@@ -41,33 +46,27 @@
             </intent-filter>
         </activity>
         <activity
-            android:name="io.pijun.george.WelcomeActivity"
+            android:name="xyz.zood.george.WelcomeActivity"
             android:screenOrientation="portrait"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout"
             android:windowSoftInputMode="adjustResize|stateHidden"
-            android:theme="@style/AppTheme" />
-        <activity
-            android:name="io.pijun.george.LogActivity"
-            android:windowSoftInputMode="adjustResize"
-            android:theme="@style/AppTheme" />
-        <activity android:name="xyz.zood.george.AvatarCropperActivity"
-            android:screenOrientation="portrait"
             android:theme="@style/AppTheme" />
 
         <!-- BEGIN SERVICES -->
-        <service android:name="io.pijun.george.service.FcmMessageReceiver"
+        <service android:name="xyz.zood.george.service.FcmMessageReceiver"
             android:exported="false"
             tools:ignore="ExportedService">
             <intent-filter>
                 <action android:name="com.google.firebase.MESSAGING_EVENT" />
             </intent-filter>
         </service>
-        <service android:name="io.pijun.george.service.TimedShareService" android:foregroundServiceType="location" android:exported="false" />
+        <service android:name="xyz.zood.george.service.TimedShareService" android:foregroundServiceType="location" android:exported="false" />
         <service android:name="xyz.zood.george.service.LocationService" android:foregroundServiceType="location" android:exported="false" />
         <service android:name="xyz.zood.george.service.ScreamerService" android:foregroundServiceType="location" android:exported="false" />
         <!-- END SERVICES -->
 
         <!-- BEGIN RECEIVERS -->
-        <receiver android:name="io.pijun.george.service.BootReceiver"
+        <receiver android:name="xyz.zood.george.service.BootReceiver"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.BOOT_COMPLETED" />
